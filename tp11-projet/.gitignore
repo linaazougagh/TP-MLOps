@@ -1,0 +1,22 @@
+# Secrets et configuration locale
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Django
+db.sqlite3
+
+# React Native / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Fichiers temporaires
+*.log
+.DS_Store

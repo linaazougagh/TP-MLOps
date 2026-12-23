@@ -4,3 +4,34 @@ __pycache__/
 *.pyc
 mlflow.db
 mlartifacts/
+
+# Secrets et configurations
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Environnements et caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# React Native / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+
+# Donnees locales
+db.sqlite3
+
+# Fichiers temporaires
+*.log
+.DS_Store
+.claude/
+AGENTS.md
