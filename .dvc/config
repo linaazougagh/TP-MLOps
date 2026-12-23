@@ -1,4 +1,6 @@
 [core]
-    remote = local
+    remote = depot
 ['remote "local"']
     url = C:\dvcstore
+['remote "depot"']
+    url = ../stockage-dvc

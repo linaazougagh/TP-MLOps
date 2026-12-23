@@ -1,0 +1,24 @@
+artifact_path: file:C:/Users/ThinkBook/tp-mlops/mlartifacts/2/models/m-a4d3be58b70642298e219e9cbc8f3765/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.13.2
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.16.1
+model_id: m-a4d3be58b70642298e219e9cbc8f3765
+model_size_bytes: 13067131
+model_uuid: m-a4d3be58b70642298e219e9cbc8f3765
+prompts: null
+run_id: 809169c910374039a9e8b7f374ed1b4d
+utc_time_created: '2026-10-01 17:07:11.219650'

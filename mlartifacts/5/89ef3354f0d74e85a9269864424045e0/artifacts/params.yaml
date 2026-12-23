@@ -1,0 +1,23 @@
+
+# Paramètres du pipeline MLOps
+
+donnees:
+  fichier: "data/brut/ref-des-medicaments-cnops-2014.xlsx"
+  test_size: 0.25
+  random_state: 42
+
+modele:
+  algorithme: "regression_logistique"
+
+  arbre_decision:
+    max_depth: 10
+
+  regression_logistique:
+    max_iter: 2000
+
+validation:
+  seuil_f1: 0.75
+
+mlflow:
+  experience: "medicaments-pipeline"
+  nom_modele: "medicament-generique"

@@ -1,0 +1,41 @@
+artifact_path: mlflow-artifacts:/5/models/m-de8468095fd24a7c94bd3494eb2ed605/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.11.8
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - numpy.dtype
+    - sklearn.tree._tree.Tree
+is_signature_from_type_hint: false
+mlflow_version: 3.17.0
+model_id: m-de8468095fd24a7c94bd3494eb2ed605
+model_size_bytes: 74351
+model_uuid: m-de8468095fd24a7c94bd3494eb2ed605
+prompts: null
+run_id: 86d74c45922744718b5086da8f92b6f8
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "ppv", "required": true}, {"type": "double",
+    "name": "ph", "required": true}, {"type": "double", "name": "prix_br", "required":
+    true}, {"type": "double", "name": "dosage", "required": false}, {"type": "double",
+    "name": "taux_remboursement", "required": true}, {"type": "double", "name": "difference_prix",
+    "required": true}, {"type": "double", "name": "ratio_remboursement", "required":
+    false}, {"type": "double", "name": "nombre_presentations_dci", "required": true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "int64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2026-10-14 22:34:47.379607'

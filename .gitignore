@@ -2,8 +2,6 @@
 venv/
 __pycache__/
 *.pyc
-mlflow.db
-mlartifacts/
 
 # Secrets et configurations
 .env
