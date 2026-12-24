@@ -6,6 +6,8 @@ Les TP suivent un même fil rouge : un modèle qui détecte les transactions ban
 
 Le TP de synthèse est un projet à part, mené sur un autre jeu de données (référentiel des médicaments CNOPS).
 
+**Réponses aux questions des TP :** les 93 questions des énoncés et leurs réponses sont dans [`REPONSES.md`](REPONSES.md).
+
 ## Le jeu de données
 
 `donnees.py` génère 5 000 transactions avec une graine fixe. Chaque transaction a quatre variables :
@@ -27,6 +29,7 @@ La cible est `fraude` (0 ou 1). Le fichier `data/transactions.csv` est versionn�
 | TP2 | Mettre en œuvre un pipeline MLOps simple | `MLproject`, `pipeline.py`, `src/preparer.py`, `src/entrainer.py`, `src/evaluer.py`, `params.yaml` |
 | TP3 | Enregistrer modèles et artefacts dans MLflow | `src/train_complet.py`, `reports/confusion.png`, `reports/importances.json` |
 | TP4 | Versionner données et expérimentations avec DVC | `dvc.yaml`, `dvc.lock`, `data/transactions.csv.dvc`, `.dvc/config`, [`stockage-dvc/`](stockage-dvc/) |
+| TP4 bis | Prendre en main Git (et ses équivalents DVC) | historique Git et DVC du dépôt ; voir [`REPONSES.md`](REPONSES.md) |
 | TP de synthèse | Projet Médicaments (synthèse des TP1 à TP3) | [`tp-synthese-medicaments/`](tp-synthese-medicaments/) |
 | TP5 | Explorer les plateformes AutoML et low-code | `src/reference.py`, `src/automl.py`, [`workflows/`](workflows/), `fraude-tp5.ows`, `models/fraude-gb.pkcls` |
 | TP6 | Créer et déployer un modèle via une plateforme AutoML | `src/h2o_automl.py`, `src/flaml_automl.py`, `src/client.py`, `models/model_flaml.pkl`, [`reports/tp6_comparaison.md`](reports/tp6_comparaison.md) |
