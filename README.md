@@ -2,9 +2,9 @@
 
 Travaux pratiques du module MLOps, réalisés par **Lina Azougagh**.
 
-Les TP suivent un même fil rouge : un modèle qui détecte les transactions bancaires frauduleuses. Ce modèle parcourt tout le cycle MLOps : suivi des expériences, pipeline reproductible, versionnement des données, AutoML, explicabilité, conteneurisation, API sécurisée, puis intégration web et mobile.
+Les TP suivent un même fil rouge : un modèle qui détecte les transactions bancaires frauduleuses. Ce modèle parcourt tout le cycle MLOps : suivi des expériences, pipeline reproductible, registre de modèles, versionnement des données, AutoML, automatisation, explicabilité, conteneurisation, API sécurisée, puis intégration web et mobile.
 
-Le TP4 est un projet à part, mené sur un autre jeu de données (référentiel des médicaments CNOPS).
+Le TP de synthèse est un projet à part, mené sur un autre jeu de données (référentiel des médicaments CNOPS).
 
 ## Le jeu de données
 
@@ -23,49 +23,58 @@ La cible est `fraude` (0 ou 1). Le fichier `data/transactions.csv` est versionn�
 
 | TP | Thème | Fichiers principaux |
 |---|---|---|
-| TP1 | Suivi d'expériences avec MLflow | `donnees.py`, `src/train.py`, `run_tp1.sh` |
-| TP2 | Pipeline MLflow et registre de modèles | `MLproject`, `pipeline.py`, `src/preparer.py`, `src/entrainer.py`, `src/evaluer.py`, `params.yaml` |
-| TP3 | Versionnement des données et pipeline DVC | `dvc.yaml`, `dvc.lock`, `data/transactions.csv.dvc`, `src/train_complet.py` |
-| TP4 | Projet médicaments : princeps ou générique | [`tp4-projet-medicaments/`](tp4-projet-medicaments/) |
-| TP5 | Machine learning visuel avec Orange et KNIME | [`workflows/`](workflows/), `fraude-tp5.ows`, `models/fraude-gb.pkcls` |
-| TP6 | AutoML avec FLAML et H2O | `src/reference.py`, `src/automl.py`, `src/flaml_automl.py`, `src/h2o_automl.py`, `src/client.py`, [`reports/tp6_comparaison.md`](reports/tp6_comparaison.md) |
-| TP7–TP8 | Orchestration et explicabilité | `flow_mlops.py`, `src/xai_*.py`, `src/fuite.py`, `src/equite.py`, `src/lisibles.py`, `src/ebm_monotonie.py`, `src/contrefactuel.py`, `src/journaliser.py`, `tp8_explain.ows`, [`MODEL_CARD.md`](MODEL_CARD.md) |
-| TP9 | Conteneurisation Docker et Kubernetes | [`fraude-api/`](fraude-api/), [`k8s/`](k8s/) |
-| TP10 | API REST et sécurisation | [`tp10-api/`](tp10-api/), avec le bilan dans [`tp10-api/bilan-tp10.md`](tp10-api/bilan-tp10.md) |
+| TP1 | Découvrir la boîte à outils MLOps | `donnees.py`, `src/train.py`, `run_tp1.sh` |
+| TP2 | Mettre en œuvre un pipeline MLOps simple | `MLproject`, `pipeline.py`, `src/preparer.py`, `src/entrainer.py`, `src/evaluer.py`, `params.yaml` |
+| TP3 | Enregistrer modèles et artefacts dans MLflow | `src/train_complet.py`, `reports/confusion.png`, `reports/importances.json` |
+| TP4 | Versionner données et expérimentations avec DVC | `dvc.yaml`, `dvc.lock`, `data/transactions.csv.dvc`, `.dvc/config`, [`stockage-dvc/`](stockage-dvc/) |
+| TP de synthèse | Projet Médicaments (synthèse des TP1 à TP3) | [`tp-synthese-medicaments/`](tp-synthese-medicaments/) |
+| TP5 | Explorer les plateformes AutoML et low-code | `src/reference.py`, `src/automl.py`, [`workflows/`](workflows/), `fraude-tp5.ows`, `models/fraude-gb.pkcls` |
+| TP6 | Créer et déployer un modèle via une plateforme AutoML | `src/h2o_automl.py`, `src/flaml_automl.py`, `src/client.py`, `models/model_flaml.pkl`, [`reports/tp6_comparaison.md`](reports/tp6_comparaison.md) |
+| TP7 | Automatiser les workflows MLOps | `flow_mlops.py` |
+| TP8 | Appliquer des techniques XAI | `src/xai_*.py`, `src/fuite.py`, `src/equite.py`, `src/lisibles.py`, `src/ebm_monotonie.py`, `src/contrefactuel.py`, `src/journaliser.py`, `tp8_explain.ows`, [`MODEL_CARD.md`](MODEL_CARD.md) |
+| TP9 | Conteneuriser avec Docker et déployer sur Kubernetes | [`fraude-api/`](fraude-api/), [`k8s/`](k8s/) |
+| TP10 | Construire, déployer et sécuriser l'API REST | [`tp10-api/`](tp10-api/), avec le bilan dans [`tp10-api/bilan-tp10.md`](tp10-api/bilan-tp10.md) |
 | TP11 | Intégration web et mobile | [`tp11-projet/`](tp11-projet/) |
 
-### TP1 — Suivi d'expériences
+### TP1 — Boîte à outils MLOps
 
-`run_tp1.sh` génère les données, puis entraîne une forêt aléatoire avec cinq combinaisons d'hyperparamètres. Chaque essai est journalisé dans MLflow.
+`run_tp1.sh` génère les données, puis entraîne une forêt aléatoire avec cinq combinaisons d'hyperparamètres. Chaque essai est journalisé dans MLflow, ce qui permet de les comparer et d'enregistrer le meilleur modèle dans le registre.
 
-### TP2 — Pipeline et registre
+### TP2 — Pipeline simple
 
-`pipeline.py` enchaîne trois étapes (préparer, entraîner, évaluer), chacune dans un run MLflow imbriqué. Le modèle n'est enregistré dans le registre (`fraude-tp2`) que si son F1 atteint le seuil fixé dans `params.yaml` (0,82).
+`pipeline.py` enchaîne trois étapes (préparer, entraîner, évaluer), chacune dans un run MLflow enfant. Tous les réglages sont dans `params.yaml`. Le modèle n'est enregistré dans le registre (`fraude-tp2`) que si son F1 atteint le seuil fixé (0,82).
 
-### TP3 — DVC
+### TP3 — Modèles et artefacts dans MLflow
 
-Le même pipeline est décrit dans `dvc.yaml`. `dvc repro` ne rejoue que les étapes dont les dépendances ou les paramètres ont changé.
+`src/train_complet.py` journalise un modèle complet dans l'expérience `tp3-registre` : paramètres, métriques, matrice de confusion, importances des variables, signature et environnement. Les versions sont gérées dans le registre par alias, ce qui permet un retour arrière, puis le modèle promu est servi en HTTP.
 
-### TP4 — Projet médicaments
+### TP4 — DVC
 
-Ce projet classe un médicament du référentiel CNOPS 2014 en princeps (P) ou générique (G). Il contient le pipeline MLflow, le registre des modèles (`registre.py`), les tests de l'API et le rapport PDF. Le modèle retenu, un arbre de décision, obtient un F1 de 0,76.
+Le jeu de données est versionné avec DVC, en deux versions (v1 et v2). Le pipeline est décrit dans `dvc.yaml`, et `dvc repro` ne rejoue que les étapes dont les dépendances ou les paramètres ont changé. Toutes les versions des données et des modèles sont stockées dans `stockage-dvc/`.
 
-### TP5 — Orange et KNIME
+### TP de synthèse — Projet Médicaments
 
-Ce TP reproduit le modèle de fraude sans code, avec des workflows visuels Orange (`.ows`) et KNIME (`.knwf`).
+Ce projet classe un médicament du référentiel CNOPS 2014 en princeps (P) ou générique (G), sans code fourni au départ. Il contient le pipeline MLflow, le registre des modèles (`registre.py`), les tests de l'API et le compte rendu en PDF. Le modèle retenu, un arbre de décision, obtient un F1 de 0,76.
 
-### TP6 — AutoML
+### TP5 — AutoML et low-code
 
-Ce TP compare le modèle manuel, H2O AutoML et FLAML sur le F1, la latence, la taille du modèle et les dépendances. Les résultats sont dans [`reports/tp6_comparaison.md`](reports/tp6_comparaison.md) :
+Ce TP compare plusieurs façons d'obtenir le modèle de fraude : le réglage manuel, la bibliothèque AutoML FLAML (`src/automl.py`), puis deux plateformes sans code, Orange (`.ows`) et KNIME (`.knwf`).
 
-| | Manuel | H2O AutoML | FLAML |
+### TP6 — Plateforme AutoML
+
+Ce TP lance une recherche AutoML avec H2O-3, enregistre le meilleur modèle dans MLflow, le déploie et l'appelle depuis un client (`src/client.py`) pour mesurer sa latence. Il refait ensuite la même chose avec FLAML. Les résultats sont dans [`reports/tp6_comparaison.md`](reports/tp6_comparaison.md) :
+
+| | Manuel (TP3) | H2O AutoML | FLAML |
 |---|---|---|---|
 | F1 | 0,8669 | 0,8623 | 0,8359 |
 | Latence médiane | — | 521,6 ms | 6,9 ms |
 
-### TP7–TP8 — Orchestration et explicabilité
+### TP7 — Automatisation
 
-- **Orchestration :** `flow_mlops.py` est un flow Prefect. Il rejoue le pipeline DVC, valide le F1 puis notifie l'équipe.
+`flow_mlops.py` est un flow Prefect. Il rejoue le pipeline DVC du TP4, valide le F1 par rapport au seuil, refuse le modèle s'il est insuffisant, puis notifie l'équipe.
+
+### TP8 — Explicabilité
+
 - **Explicabilité :** importance des variables, SHAP (global et local), LIME, courbes PDP et ICE, contrefactuel.
 - **Fiabilité :** détection d'une fuite de données (`fuite.py`), équité avec Fairlearn (`equite.py`), modèles interprétables comme l'arbre, la régression logistique et l'EBM, et contrainte de monotonie.
 - **Traçabilité :** les graphiques sont dans `reports/`. Ils sont journalisés dans MLflow avec la fiche modèle [`MODEL_CARD.md`](MODEL_CARD.md).
@@ -90,14 +99,14 @@ L'API sécurisée, avec CORS configuré, est utilisée par trois clients :
 ```
 .
 ├── data/                   # données (pointeurs DVC) et jeu « fuite »
-├── src/                    # scripts Python des TP 1 à 8
+├── src/                    # scripts Python des TP1 à TP8
 ├── reports/                # métriques, graphiques et comparaisons
 ├── models/                 # modèles (DVC, Orange, FLAML)
 ├── workflows/              # workflows Orange et KNIME (TP5)
 ├── mlartifacts/, mlflow.db # historique MLflow (expériences et modèles)
-├── stockage-dvc/           # stockage DVC : toutes les versions des données et modèles
+├── stockage-dvc/           # stockage DVC : toutes les versions des données et modèles (TP4)
 ├── fraude-api/, k8s/       # TP9
-├── tp4-projet-medicaments/ # TP4
+├── tp-synthese-medicaments/ # TP de synthèse
 ├── tp10-api/               # TP10
 └── tp11-projet/            # TP11
 ```
@@ -123,10 +132,12 @@ mlflow server --backend-store-uri sqlite:///mlflow.db --port 5000
 Lancez ensuite un TP :
 
 ```bash
-bash run_tp1.sh                 # TP1
+bash run_tp1.sh                  # TP1
 mlflow run . --env-manager local # TP2 (ou : python pipeline.py)
-dvc repro && dvc metrics show   # TP3
-python flow_mlops.py            # TP7 : flow Prefect
+python src/train_complet.py 300 12  # TP3 : n_estimators, max_depth
+dvc repro && dvc metrics show    # TP4
+python src/automl.py 60          # TP5 : FLAML avec un budget de 60 s
+python flow_mlops.py             # TP7 : flow Prefect
 ```
 
 Pour passer d'une version des données à l'autre : `git checkout <commit>`, puis `dvc checkout`.
